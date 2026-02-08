@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card wide">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h2>Hello, {{ member.name }}! 👋</h2>
+            <p style="color: #aaa;">Let's crush your goals today.</p>
+        </div>
+        <div style="text-align: right;">
+            <div class="badge" style="font-size: 1rem; background: var(--primary); color: #000;">
+                {{ member.goal }}
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Stats Card -->
+        <div class="stat-card">
+            <h3>Stats</h3>
+            <div style="display: flex; justify-content: space-around; margin-top: 1rem;">
+                <div>
+                    <div style="font-size: 0.9rem; color: #888;">Weight</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-white);">{{ member.weight }} kg
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9rem; color: #888;">BMI</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-white);">
+                        {% if member.height and member.weight %}
+                        {{ (member.weight / ((member.height/100)**2)) | round(1) }}
+                        {% else %}
+                        -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% if not admin_view %}
+            <a href="/user/profile"
+                style="display: inline-block; margin-top: 1rem; color: var(--primary); font-size: 0.9rem;">Update Stats
+                &rarr;</a>
+            {% endif %}
+        </div>
+
+        <!-- Membership Card -->
+        <div class="stat-card">
+            <h3>Membership</h3>
+            <div style="margin: 1rem 0;">
+                {% if member.payment_status == 'Paid' %}
+                <span class="badge badge-paid" style="font-size: 1.2rem;">ACTIVE</span>
+                {% elif member.payment_status == 'Pending' %}
+                <span class="badge" style="background:var(--primary); color:#000; font-size: 1.2rem;">VERIFICATION
+                    PENDING</span>
+                {% else %}
+                <span class="badge badge-due" style="font-size: 1.2rem;">DUE / PENDING</span>
+                {% endif %}
+            </div>
+            <div style="color: #888; font-size: 0.9rem;">
+                Plan: {{ member.plan }}<br>
+                Valid till: {{ member.last_fee_date }} (Approx)
+            </div>
+
+            {% if member.payment_status != 'Paid' and member.payment_status != 'Pending' and not admin_view %}
+            <form action="/upload_proof/{{ member.id }}" method="POST" enctype="multipart/form-data"
+                style="margin-top: 10px;">
+                <label style="font-size: 0.8rem;">Upload Payment Screenshot</label>
+                <input type="file" name="proof" required>
+                <button type="submit"
+                    style="background: var(--primary); border: none; padding: 5px 10px; border-radius: 4px; color: #000; margin-top: 5px; cursor: pointer;">Upload</button>
+            </form>
+            {% endif %}
+
+            {% if member.payment_status == 'Pending' %}
+            <p style="color:var(--primary); font-size:0.9rem; margin-top:10px;">Admin will approve your receipt shortly.
+            </p>
+            {% endif %}
+
+            {% if member.payment_proof %}
+            <div style="margin-top: 10px;">
+                <a href="{{ url_for('static', filename='uploads/' + member.payment_proof) }}" target="_blank"
+                    style="color: var(--primary); font-size: 0.9rem;">View Payment Proof</a>
+            </div>
+            {% endif %}
+
+            {% if admin_view and member.payment_status == 'Pending' %}
+            <a href="/approve_payment/{{ member.id }}" onclick="return confirm('Approve payment?')"
+                style="display:block; margin-top:15px; background:var(--success); color:#000; padding:10px; text-decoration:none; border-radius:6px; font-weight:bold;">✅
+                Approve Payment</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div style="margin-top: 3rem;">
+        <h3 style="color: var(--primary); border-left: 4px solid var(--primary); padding-left: 10px;">Your Custom Plan
+        </h3>
+
+        <div class="dashboard-grid" style="margin-top: 1.5rem;">
+            <!-- Diet -->
+            <div class="glass-card" style="margin: 0; max-width: none;">
+                <h3 style="color: var(--accent);"><i class="fas fa-utensils"></i> Diet Plan</h3>
+                <div class="chart-content">
+                    {{ member.diet_chart | safe }}
+                </div>
+            </div>
+
+            <!-- Workout -->
+            <div class="glass-card" style="margin: 0; max-width: none;">
+                <h3 style="color: var(--accent);"><i class="fas fa-dumbbell"></i> Workout Routine</h3>
+                <div class="chart-content">
+                    {{ member.workout_chart | safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

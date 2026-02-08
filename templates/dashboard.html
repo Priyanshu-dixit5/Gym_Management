@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card wide">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h2>Admin Dashboard</h2>
+        <p class="subtitle">Overview of gym performance</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Total Members -->
+        <div class="stat-card">
+            <h3>Total Members</h3>
+            <div class="stat-number">{{ total_members }}</div>
+            <a href="/members" class="btn-primary"
+                style="display: inline-block; text-decoration: none; width: auto; padding: 10px 20px; font-size: 0.9rem;">Manage
+                Members</a>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="stat-card" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+            <h3>Quick Actions</h3>
+            <a href="/add" class="btn-primary" style="text-decoration: none; text-align: center;">➕ Add New Member</a>
+            <button onclick="alert('SMS Auto-Scheduler is Active!')"
+                style="background: rgba(255,255,255,0.1); border: 1px solid #444; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer;">📩
+                Check SMS Status</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

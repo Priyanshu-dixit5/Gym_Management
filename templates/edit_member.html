@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Member | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Edit Member</h2>
+        <a href="/members" style="color: var(--text-gray); text-decoration: none;">&larr; Back</a>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ m.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" value="{{ m.phone }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Fees Amount (₹)</label>
+            <input type="number" name="fees" value="{{ m.fees }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Plan Duration</label>
+            <select name="plan">
+                <option value="1_month" {% if m.plan=='1_month' %}selected{% endif %}>1 Month</option>
+                <option value="3_month" {% if m.plan=='3_month' %}selected{% endif %}>3 Months</option>
+                <option value="6_month" {% if m.plan=='6_month' %}selected{% endif %}>6 Months</option>
+                <option value="1_year" {% if m.plan=='1_year' %}selected{% endif %}>1 Year</option>
+            </select>
+        </div>
+
+        <div class="alert alert-warning" style="color: var(--primary); font-size: 0.8rem; margin-bottom: 1rem;">
+            ⚠ Changing the plan will reset the payment cycle and mark status as Unpaid.
+        </div>
+
+        <button type="submit" class="btn-primary">Update Details</button>
+    </form>
+</div>
+{% endblock %}

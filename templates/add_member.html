@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Add Member | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Add Member</h2>
+        <a href="/members" style="color: var(--text-gray); text-decoration: none;">&larr; Back</a>
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Fees Amount (₹)</label>
+            <input type="number" name="fees" required>
+        </div>
+
+        <div class="form-group">
+            <label>Joining Date</label>
+            <input type="date" name="joining_date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Last Fee Date</label>
+            <input type="date" name="last_fee_date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Plan Duration</label>
+            <select name="plan">
+                <option value="1_month">1 Month (31 Days)</option>
+                <option value="3_month">3 Months (93 Days)</option>
+                <option value="6_month">6 Months (186 Days)</option>
+                <option value="1_year">1 Year (365 Days)</option>
+            </select>
+        </div>
+
+        <div class="alert alert-info" style="color: #888; font-size: 0.8rem; margin-bottom: 1rem;">
+            * Default goal and diet will be assigned. User can update profile later.
+        </div>
+
+        <button type="submit" class="btn-primary">Add Member</button>
+    </form>
+</div>
+{% endblock %}

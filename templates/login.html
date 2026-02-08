@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to your account</p>
+
+    {% if error %}
+    <div style="color: var(--danger); text-align: center; margin-bottom: 1rem;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Login Now</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; color: #888; font-size: 0.9rem;">
+        Don't have an account? <a href="/register" style="color: var(--primary);">Register Here</a>
+    </div>
+</div>
+{% endblock %}

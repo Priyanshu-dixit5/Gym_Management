@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Mahadev Fitness{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2>Join The Club</h2>
+    <p class="subtitle">Start your fitness journey today</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+            <label>Username (for Login)</label>
+            <input type="text" name="username" placeholder="johndoe123" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="******" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="9876543210" required>
+        </div>
+
+        <!-- Physical Stats -->
+        <h3 style="margin-top: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 5px; font-size: 1.1rem;">Your
+            Stats</h3>
+
+        <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex:1;">
+                <label>Age</label>
+                <input type="number" name="age" value="25">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Gender</label>
+                <select name="gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex:1;">
+                <label>Height (cm)</label>
+                <input type="number" step="0.1" name="height" placeholder="175">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Weight (kg)</label>
+                <input type="number" step="0.1" name="weight" placeholder="70">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Fitness Goal</label>
+            <select name="goal">
+                <option value="General Fitness">General Fitness</option>
+                <option value="Weight Loss">Weight Loss</option>
+                <option value="Muscle Gain / Hypertrophy">Muscle Gain</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 1rem;">Create Account</button>
+    </form>
+</div>
+{% endblock %}
